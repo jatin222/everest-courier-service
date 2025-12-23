@@ -3,11 +3,13 @@
 namespace Jatin\Everestapp\Core;
 
 use Jatin\Everestapp\Commands\CalculateCostCommand;
+use Jatin\Everestapp\Commands\EstimateDeliveryCommand;
 
 class CommandRouter
 {
     private array $availableCommands = [
-        'calculate-cost'
+        'calculate-cost',
+        'estimate-delivery'
     ];
 
     public function route(string $command): string
@@ -20,6 +22,7 @@ class CommandRouter
 
         return match ($command) {
             'calculate-cost' => CalculateCostCommand::class,
+            'estimate-delivery' => EstimateDeliveryCommand::class,
         };
     }
 

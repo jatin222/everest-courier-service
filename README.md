@@ -1,34 +1,60 @@
-# Courier Service CLI
+# Courier Service
 
-## How to Run
+CLI application for Everest Engineering coding challenge.
 
-### 1. Install dependencies
+## Setup
 
+```bash
 composer install
+```
 
-### 2. Prepare input file (input.txt)
+## Usage
 
+### Phase 1 - Calculate Cost
+
+```bash
+php bin/run.php calculate-cost < input.txt
+```
+
+Input format:
+
+```
 100 3
 PKG1 5 5 OFR001
 PKG2 15 5 OFR002
 PKG3 10 100 OFR003
+```
 
-### 3. Run the application
+Output:
 
-php bin/run.php calculate-cost < input.txt
-
-### Output
-
+```
 PKG1 0 175
 PKG2 0 275
 PKG3 35 665
+```
 
-## Run Tests
+### Phase 2 - Estimate Delivery
 
-### Windows
+```bash
+php bin/run.php estimate-delivery < input-phase2.txt
+```
 
-vendor\bin\phpunit
+Input format:
 
-### Linux / macOS
+```
+100 5
+PKG1 50 30 OFR001
+PKG2 75 125 OFR008
+PKG3 175 100 OFR003
+PKG4 110 60 OFR002
+PKG5 155 95 OFR003
+2 70 200
+```
 
+Output format: `pkg_id discount total_cost delivery_time`
+
+## Tests
+
+```bash
 vendor/bin/phpunit
+```

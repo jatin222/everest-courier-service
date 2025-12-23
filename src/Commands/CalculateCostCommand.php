@@ -20,31 +20,18 @@ class CalculateCostCommand
 
     public function execute(array $lines): void
     {
-        list($baseCost, $packageCount) = array_map(
-            'intval',
-            explode(' ', array_shift($lines))
-        );
+        [$baseCost, $packageCount] = array_map('intval', explode(' ', array_shift($lines)));
+        $this->validator->validatePackageCount($packageCount);
 
-        foreach ($lines as $line) {
-            [$pkgId, $weight, $distance, $offerCode] =
-                explode(' ', trim($line));
+        for ($i = 0; $i < $packageCount; $i++) {
+            $line = array_shift($lines);
+            [$pkgId, $weight, $distance, $offerCode] = explode(' ', trim($line));
 
-            $this->validator->validatePackage(
-                $baseCost,
-                (int) $weight,
-                (int) $distance
-            );
+            $this->validator->validatePackage($baseCost, (int) $weight, (int) $distance);
 
-            $result = $this->calculator->calculate(
-                $baseCost,
-                (int) $weight,
-                (int) $distance,
-                $offerCode
-            );
+            $result = $this->calculator->calculate($baseCost, (int) $weight, (int) $distance, $offerCode);
 
-            echo $pkgId . ' ' .
-                $result['discount'] . ' ' .
-                $result['total_cost'] . PHP_EOL;
+            echo $pkgId . ' ' . $result['discount'] . ' ' . $result['total_cost'] . PHP_EOL;
         }
     }
 }
